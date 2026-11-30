@@ -15,6 +15,7 @@ public sealed class DragonPlane : MonoBehaviour
     [SerializeField] private DragonManager dragonManager;
     [SerializeField] private Camera movementCamera;
     [SerializeField] private bool useArrowKeys;
+    [SerializeField] private DragonPlane stealBodyFrom;
 
     [Tooltip("Movement area in normalized viewport coordinates at 16:9. X and Y are the lower-left corner.")]
     public Rect windowViewport = new Rect(0.16f, 0.13f, 0.68f, 0.73f);
@@ -33,6 +34,7 @@ public sealed class DragonPlane : MonoBehaviour
     private float heading = 180f;
     private float edgeRecoveryTime;
     private Rect windowBounds;
+    private bool touchingOtherHead;
 
     private void Awake()
     {
@@ -60,7 +62,8 @@ public sealed class DragonPlane : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         Vector2 steering = ReadSteering(keyboard);
 
-        bool boosting = !useArrowKeys && keyboard != null && keyboard.leftShiftKey.isPressed;
+        bool boosting = keyboard != null
+            && (useArrowKeys ? keyboard.rightShiftKey.isPressed : keyboard.leftShiftKey.isPressed);
         if (!boosting)
             spunDuringBoost = false;
 
@@ -171,6 +174,41 @@ public sealed class DragonPlane : MonoBehaviour
     private void LateUpdate()
     {
         if (dragonManager != null)
+        {
+            ResolveBodyContact();
             dragonManager.UpdateBody(spriteRenderer, tailDirection, Mathf.Abs(originalScale.x), windowBounds);
+        }
+    }
+
+    private void ResolveBodyContact()
+    {
+        if (stealBodyFrom == null || !stealBodyFrom.isActiveAndEnabled
+            || spriteRenderer.sprite == null || stealBodyFrom.spriteRenderer.sprite == null)
+        {
+            touchingOtherHead = false;
+            return;
+        }
+
+        Bounds own = spriteRenderer.bounds;
+        Bounds other = stealBodyFrom.spriteRenderer.bounds;
+        // Require clearance before another contact can transfer the body.
+        if (touchingOtherHead)
+            own.Expand(0.08f);
+
+        bool touching = own.min.x <= other.max.x && own.max.x >= other.min.x
+            && own.min.y <= other.max.y && own.max.y >= other.min.y;
+        if (touching && !touchingOtherHead)
+        {
+            DragonManager otherManager = stealBodyFrom.dragonManager;
+            if (otherManager != null)
+            {
+                if (otherManager.bodyCount > 0)
+                    dragonManager.TakeBodyFrom(otherManager);
+                else if (dragonManager.bodyCount > 0)
+                    otherManager.TakeBodyFrom(dragonManager);
+            }
+        }
+
+        touchingOtherHead = touching;
     }
 }

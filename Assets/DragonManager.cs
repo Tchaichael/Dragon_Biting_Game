@@ -15,47 +15,49 @@ public sealed class DragonManager : MonoBehaviour
     [Min(0.01f), Tooltip("Uniform size multiplier for all body sprites. The head is unaffected.")]
     public float bodyScale = 1f;
 
-    [SerializeField] private DragonBodySegment[] initialSegments;
+    [SerializeField] private DragonBodySegment bodyPrefab;
 
     private readonly List<DragonBodySegment> segments = new List<DragonBodySegment>();
     private readonly List<Vector2> trail = new List<Vector2>();
     private Vector2 oldestTailDirection = Vector2.right;
-    private int activeCount = -1;
-
-    private void Awake()
-    {
-        if (initialSegments == null)
-            return;
-
-        foreach (DragonBodySegment segment in initialSegments)
-        {
-            if (segment != null)
-                segments.Add(segment);
-        }
-    }
-
     private void UpdateSegmentCount()
     {
+        segments.RemoveAll(segment => segment == null);
         int requestedCount = Mathf.Max(0, bodyCount);
-        if (requestedCount == activeCount || segments.Count == 0)
-            return;
-
-        DragonBodySegment template = segments[segments.Count - 1];
-        while (segments.Count < requestedCount)
+        while (segments.Count < requestedCount && bodyPrefab != null)
         {
-            DragonBodySegment segment = Instantiate(template, transform);
+            DragonBodySegment segment = Instantiate(bodyPrefab, transform);
             segment.name = $"Dragon Body {segments.Count + 1:00}";
-            segment.gameObject.SetActive(true);
-            SpriteRenderer previousRenderer = segments[segments.Count - 1].SpriteRenderer;
-            if (segment.SpriteRenderer != null && previousRenderer != null)
-                segment.SpriteRenderer.sortingOrder = Mathf.Max(1, previousRenderer.sortingOrder - 1);
             segments.Add(segment);
         }
 
-        for (int i = 0; i < segments.Count; i++)
-            segments[i].gameObject.SetActive(i < requestedCount);
+        while (segments.Count > requestedCount)
+        {
+            int lastIndex = segments.Count - 1;
+            DragonBodySegment segment = segments[lastIndex];
+            segments.RemoveAt(lastIndex);
+            segment.gameObject.SetActive(false);
+            Destroy(segment.gameObject);
+        }
+    }
 
-        activeCount = requestedCount;
+    public void TakeBodyFrom(DragonManager source)
+    {
+        if (source == null || source == this)
+            return;
+
+        source.UpdateSegmentCount();
+        UpdateSegmentCount();
+        foreach (DragonBodySegment segment in source.segments)
+        {
+            segment.transform.SetParent(transform, true);
+            segment.name = $"Dragon Body {segments.Count + 1:00}";
+            segments.Add(segment);
+        }
+
+        source.segments.Clear();
+        source.bodyCount = 0;
+        bodyCount = segments.Count;
     }
 
     public void UpdateBody(SpriteRenderer spriteRenderer, Vector2 tailDirection, float headScale, Rect windowBounds)
@@ -63,18 +65,22 @@ public sealed class DragonManager : MonoBehaviour
         UpdateSegmentCount();
 
         Vector2 head = spriteRenderer.transform.position;
+        float headDepth = spriteRenderer.transform.position.z;
         float bodyGap = Mathf.Max(0f, bodySpacing);
         Vector3 segmentScale = Vector3.one * Mathf.Max(0.01f, bodyScale);
         float distance = spriteRenderer.sprite != null
             ? spriteRenderer.sprite.bounds.extents.x * headScale
             : 0f;
-        for (int i = 0; i < activeCount; i++)
+        for (int i = 0; i < segments.Count; i++)
         {
             DragonBodySegment segment = segments[i];
             if (segment == null)
                 continue;
 
             segment.transform.localScale = segmentScale;
+            Vector3 segmentPosition = segment.transform.position;
+            segmentPosition.z = headDepth;
+            segment.transform.position = segmentPosition;
             float gap = i == 0 ? headSpacing : bodyGap;
             distance = Mathf.Max(0f, distance + segment.HalfLength + gap);
             Vector2 center = SampleTrail(head, distance);
@@ -88,6 +94,9 @@ public sealed class DragonManager : MonoBehaviour
             segment.Place(roundedCenter, tangent);
             if (segment.SpriteRenderer != null && segment.SpriteRenderer.sprite != null)
             {
+                segment.SpriteRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
+                segment.SpriteRenderer.color = spriteRenderer.color;
+                segment.SpriteRenderer.sortingOrder = Mathf.Max(1, spriteRenderer.sortingOrder - i - 1);
                 Vector2 constrained = FitInsideWindow(segment, roundedCenter, windowBounds);
                 segment.Place(constrained, tangent);
                 PushApart(segment, spriteRenderer, i == 0 ? headSpacing : bodyGap, windowBounds, tangent);
