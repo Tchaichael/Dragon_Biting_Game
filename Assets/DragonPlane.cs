@@ -14,7 +14,10 @@ public sealed class DragonPlane : MonoBehaviour
     [SerializeField, Min(0.05f)] private float facingTransitionDuration = 0.25f;
     [SerializeField] private DragonManager dragonManager;
     [SerializeField] private Camera movementCamera;
-    [SerializeField] private Rect windowViewport = new Rect(0.16f, 0.13f, 0.68f, 0.73f);
+    [SerializeField] private bool useArrowKeys;
+
+    [Tooltip("Movement area in normalized viewport coordinates at 16:9. X and Y are the lower-left corner.")]
+    public Rect windowViewport = new Rect(0.16f, 0.13f, 0.68f, 0.73f);
 
     private SpriteRenderer spriteRenderer;
     private float elapsedTime;
@@ -55,11 +58,9 @@ public sealed class DragonPlane : MonoBehaviour
     private void UpdateMovementAndRotation()
     {
         Keyboard keyboard = Keyboard.current;
-        Vector2 steering = keyboard == null ? Vector2.zero : new Vector2(
-            (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0),
-            (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
+        Vector2 steering = ReadSteering(keyboard);
 
-        bool boosting = keyboard != null && keyboard.leftShiftKey.isPressed;
+        bool boosting = !useArrowKeys && keyboard != null && keyboard.leftShiftKey.isPressed;
         if (!boosting)
             spunDuringBoost = false;
 
@@ -108,6 +109,23 @@ public sealed class DragonPlane : MonoBehaviour
             facingBlend, targetFacingBlend, 2f * Time.deltaTime / facingTransitionDuration);
         float easedBlend = Mathf.SmoothStep(-1f, 1f, (facingBlend + 1f) * 0.5f);
         transform.localScale = new Vector3(originalScale.x, originalScale.y * easedBlend, originalScale.z);
+    }
+
+    private Vector2 ReadSteering(Keyboard keyboard)
+    {
+        if (keyboard == null)
+            return Vector2.zero;
+
+        if (useArrowKeys)
+        {
+            return new Vector2(
+                (keyboard.rightArrowKey.isPressed ? 1 : 0) - (keyboard.leftArrowKey.isPressed ? 1 : 0),
+                (keyboard.upArrowKey.isPressed ? 1 : 0) - (keyboard.downArrowKey.isPressed ? 1 : 0));
+        }
+
+        return new Vector2(
+            (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0),
+            (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
     }
 
     private void MoveWithinWindow(Vector2 direction, float distance)
