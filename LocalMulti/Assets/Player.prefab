@@ -484,7 +484,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2665445954828610498}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1049,8 +1049,8 @@ MonoBehaviour:
   speed: 10
   asteroidTurnSpeed: 3
   asteroidSpeed: 10
-  shipSpawnX: -15
-  asteroidSpawnX: 15
+  shipSpawnX: -9
+  asteroidSpawnX: 9
 --- !u!114 &4907407974815513328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1068,8 +1068,8 @@ MonoBehaviour:
   playerSprite: {fileID: 167512800727812658}
   spaceShipSprite: {fileID: 7127769706924348086, guid: 5c58079dfa1372449893c184c93e8531, type: 3}
   asteroidSprite: {fileID: -1839377291145181718, guid: e915976cfeac3f542bd14d62b6d9a924, type: 3}
---- !u!61 &-6932028397052656600
-BoxCollider2D:
+--- !u!58 &-6932028397052656600
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1103,14 +1103,4 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
+  m_Radius: 0.55
