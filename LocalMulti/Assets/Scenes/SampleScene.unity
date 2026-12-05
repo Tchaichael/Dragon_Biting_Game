@@ -467,6 +467,8 @@ GameObject:
   - component: {fileID: 1866524489}
   - component: {fileID: 1866524488}
   - component: {fileID: 1866524490}
+  - component: {fileID: 1866524491}
+  - component: {fileID: 1866524492}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Manager
@@ -487,7 +489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInputManager
   m_NotificationBehavior: 0
-  m_MaxPlayerCount: -1
+  m_MaxPlayerCount: 2
   m_AllowJoining: 1
   m_JoinBehavior: 1
   m_PlayerJoinedEvent:
@@ -506,14 +508,6 @@ MonoBehaviour:
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 5d7bad54-8693-49fe-a2a2-468b53492c0f
-        m_Path: <Keyboard>/enter
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Join
-        m_Flags: 0
       - m_Name: 
         m_Id: bc49a1ac-2897-4075-8452-78eb74a5cb50
         m_Path: <Gamepad>/start
@@ -565,6 +559,34 @@ MonoBehaviour:
   Player1Entered: 0
   asteroidLeft: 10
   shipLives: 3
+--- !u!114 &1866524491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866524487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64e497ed36824e60ad9c5e92ad60d730, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DragonKeyboardCruise
+  blueDragonPrefab: {fileID: 7761225793277723390, guid: 5a8ff843fb264c60a3d778bf7485f380, type: 3}
+  redSpeed: 5
+  blueSpeed: 5
+--- !u!114 &1866524492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866524487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8427e4a94144c82a8a3a6a65d023ac5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DragonKeyboardBoostAndFacing
+  boostMultiplier: 2
 --- !u!1 &871040000
 GameObject:
   m_ObjectHideFlags: 0
