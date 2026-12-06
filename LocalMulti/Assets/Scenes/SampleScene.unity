@@ -469,6 +469,7 @@ GameObject:
   - component: {fileID: 1866524490}
   - component: {fileID: 1866524491}
   - component: {fileID: 1866524492}
+  - component: {fileID: 1866524493}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Manager
@@ -587,6 +588,20 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::DragonKeyboardBoostAndFacing
   boostMultiplier: 2
+--- !u!114 &1866524493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866524487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727674e2427c4dfaba7ed832ff455e38, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DragonTailBite
+  blueBodySprite: {fileID: -5691673550927038468, guid: 888f7452bd014f16be585ca517ccf992, type: 3}
+  blueTailSprite: {fileID: 2546012286669473307, guid: a776dafd5dc64d6a80e73531aaa24e48, type: 3}
 --- !u!1 &871040000
 GameObject:
   m_ObjectHideFlags: 0
