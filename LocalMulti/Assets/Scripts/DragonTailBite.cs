@@ -74,10 +74,8 @@ public sealed class DragonTailBite : MonoBehaviour
 
             foreach (Collider2D collider in joint.GetComponents<Collider2D>())
             {
-                // The old tail trigger can swap roles on contact without a bite.
+                // The tail trigger is a query shape with physical contacts excluded.
                 if (collider.isTrigger)
-                    collider.enabled = false;
-                else if (collider.enabled)
                     segment.Collider = collider;
             }
             if (joint.TryGetComponent(out LookAtScript lookAt))
@@ -98,7 +96,8 @@ public sealed class DragonTailBite : MonoBehaviour
             return;
 
         Collider2D tail = chain[chain.Count - 1].Collider;
-        if (tail == null || !attacker.TryGetComponent(out Collider2D head))
+        Transform headVisual = attacker.transform.Find("PlayerVisual");
+        if (tail == null || headVisual == null || !headVisual.TryGetComponent(out BoxCollider2D head))
             return;
 
         ColliderDistance2D contact = head.Distance(tail);

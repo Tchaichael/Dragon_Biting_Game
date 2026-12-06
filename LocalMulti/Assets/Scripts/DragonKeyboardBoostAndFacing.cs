@@ -70,11 +70,11 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
         if (!cruise.isActiveAndEnabled)
             return;
 
-        ApplySteering(ref red, 0f);
-        ApplySteering(ref blue, 180f);
+        ApplySteering(ref red, 0f, red.Keyboard?.leftShiftKey.isPressed == true);
+        ApplySteering(ref blue, 180f, blue.Keyboard?.rightShiftKey.isPressed == true);
     }
 
-    private void ApplySteering(ref SteeringState state, float spriteHeading)
+    private void ApplySteering(ref SteeringState state, float spriteHeading, bool boost)
     {
         Rigidbody2D body = state.Body;
         if (body == null || !state.Keyboard.added)
@@ -91,7 +91,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
         body.rotation = state.Heading - spriteHeading;
         body.angularVelocity = 0f;
 
-        if (state.Keyboard.leftShiftKey.isPressed || state.Keyboard.rightShiftKey.isPressed)
+        if (boost)
             speed *= boostMultiplier;
 
         float radians = state.Heading * Mathf.Deg2Rad;
