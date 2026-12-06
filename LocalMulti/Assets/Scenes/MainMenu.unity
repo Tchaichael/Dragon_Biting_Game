@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CATCH DRAGON'S TAIL
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
+  m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -317,8 +317,8 @@ MonoBehaviour:
 
     Hold W'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
+  m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -454,8 +454,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "When you have the tail, try to keep it away from the other dragon. \n\nWhen you don't have it, try to catch it!\n\nP1: W/S to turn\n\nP2: up/down to turn"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
+  m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -591,8 +591,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Start!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
+  m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3172,8 +3172,8 @@ MonoBehaviour:
 
     Hold UP'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
+  m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

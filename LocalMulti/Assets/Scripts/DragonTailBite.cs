@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,8 @@ public sealed class DragonTailBite : MonoBehaviour
 {
     [SerializeField] private Sprite blueBodySprite;
     [SerializeField] private Sprite blueTailSprite;
+
+    public event Action<bool> BiteSucceeded;
 
     private sealed class Segment
     {
@@ -135,6 +138,7 @@ public sealed class DragonTailBite : MonoBehaviour
         }
 
         owner = attacker;
+        BiteSucceeded?.Invoke(isBlue);
     }
 
     private void FixedUpdate()
