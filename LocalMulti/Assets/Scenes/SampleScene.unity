@@ -465,6 +465,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2900277560055107604, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: bodyParts
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2900277560055107604, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: tailPrefab
       value: 
       objectReference: {fileID: 2546012286669473307, guid: bc9d1f5fe51e7914a896f152db537104, type: 3}
