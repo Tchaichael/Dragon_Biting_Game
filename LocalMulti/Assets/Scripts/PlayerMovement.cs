@@ -148,9 +148,10 @@ public class PlayerMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)   //collide with player or bullet
     {
-        if (controls.asteroid == true)
-        {
-            if (collision.gameObject.CompareTag("Player"))  //hit player
+        print("contacted");
+        //if (controls.asteroid == true)
+        //{
+        if (collision.gameObject.CompareTag("Player"))  //hit player
             {
                 //Respawn();
                 //controls.gameManager.shipLives--;
@@ -159,6 +160,7 @@ public class PlayerMovement : MonoBehaviour
                 //{
                 //    Destroy(collision.gameObject);
                 //}
+                print("hi");
                 controls.asteroid = false;
                 collision.gameObject.GetComponent<Controls>().asteroid = true;
 
@@ -172,7 +174,7 @@ public class PlayerMovement : MonoBehaviour
             //    Debug.Log("Asteroids Remain: " + controls.gameManager.asteroidLeft);
 
             //}
-        }
+        //}
 
         
     }

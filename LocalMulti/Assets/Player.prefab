@@ -530,7 +530,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.159737, y: -1.3927262}
+  m_Offset: {x: 0.21, y: -1.3927262}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -540,7 +540,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.043482, y: 3.4545474}
+  m_Size: {x: 11.39, y: 3.4545474}
   m_EdgeRadius: 0
 --- !u!1 &3776558170145147195
 GameObject:
@@ -751,7 +751,7 @@ GameObject:
   - component: {fileID: 6565557031029282276}
   m_Layer: 0
   m_Name: BodyPart (3)
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -981,7 +981,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 12.70075, y: 3.2816744}
+  m_Size: {x: 14.3, y: 5.19}
   m_EdgeRadius: 0
 --- !u!1 &7761225793277723390
 GameObject:
