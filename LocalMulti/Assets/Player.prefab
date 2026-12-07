@@ -173,6 +173,7 @@ GameObject:
   - component: {fileID: 4907407974815513328}
   - component: {fileID: -6932028397052656600}
   - component: {fileID: 1432997089319873530}
+  - component: {fileID: 2902668888532872603}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -272,14 +273,11 @@ MonoBehaviour:
   asteroidSpeed: 10
   shipSpawnX: -9
   asteroidSpawnX: 9
-  bodyParts:
-  - {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
-  - {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
-  - {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
-  - {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
-  - {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
+  bodyParts: 10
   bodyPartPrefab: {fileID: 3332631564843552357, guid: abe0d0070046e6c4eb6dd13b6a35a638, type: 3}
-  distanceBetween: 0.2
+  tailPrefab: {fileID: 2546012286669473307, guid: bc9d1f5fe51e7914a896f152db537104, type: 3}
+  player2ControlMap: {fileID: 0}
+  distanceBetween: 0.4
 --- !u!114 &4907407974815513328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,3 +353,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4da9059dd3e0c014495d71aebea5248a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarkerManager
+--- !u!114 &2902668888532872603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7761225793277723390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e8440f9d34c05428c16969ea8db277, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlipScript
+  spriteRenderer: {fileID: 167512800727812658}

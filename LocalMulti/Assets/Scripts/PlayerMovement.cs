@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -37,11 +38,12 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] Sprite tailPrefab;
 
+    [SerializeField] InputActionAsset player2ControlMap;
+
     List <GameObject> dragonBody = new List<GameObject>();
 
     [SerializeField] private float distanceBetween = .2f;
 
-    float countUp = 0;
 
 
     private void Awake()
@@ -58,23 +60,31 @@ public class PlayerMovement : MonoBehaviour
             this.gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 180);
         }
 
-        StartCoroutine(CreateBodyParts());
+        
+    }
+
+    void Start()
+    {
+        if (bodyParts > 0)
+        {
+            StartCoroutine(CreateBodyParts());
+            print("start");
+        }
+        
     }
 
 
 
     // FIXED update is not called once per frame :3
-    private void FixedUpdate()
+    void FixedUpdate()
     {
-        
+        print("i'm updating");
 
-        //if (bodyParts.Count > 0)
-        //{
-        //    CreateBodyParts();
-        //}
+        BodyPartsMovement();
+
+
 
         Vector2 clampedMove = Vector2.ClampMagnitude(controls.Move(), 1f);
-        //velocity = controls.Move().normalized * speed;
 
         tempVelocity = controls.Move();
 
@@ -83,43 +93,21 @@ public class PlayerMovement : MonoBehaviour
 
         if (controls.asteroid == false)  //player one
         {
-            //rb.MovePosition(rb.position + new Vector2(0,(velocity * speed) * Time.fixedDeltaTime));
             rb.rotation = (rb.rotation + (velocity * 50) * Time.fixedDeltaTime * asteroidTurnSpeed);
-            //rb.AddRelativeForceX(-speed * Time.fixedDeltaTime);
             rb.MovePosition(rb.position + new Vector2(Mathf.Cos(rb.rotation * Mathf.Deg2Rad), Mathf.Sin(rb.rotation * Mathf.Deg2Rad)) * asteroidSpeed / 2 * Time.fixedDeltaTime);
 
         }
         else   //player two, switchingt directions that's about it
         {
             rb.rotation = (rb.rotation + (velocity * -50) * Time.fixedDeltaTime * asteroidTurnSpeed);
-            //rb.AddRelativeForceX(-speed * Time.fixedDeltaTime);
-            rb.MovePosition(rb.position + new Vector2(Mathf.Cos(rb.rotation * Mathf.Deg2Rad), Mathf.Sin(rb.rotation * Mathf.Deg2Rad)) * asteroidSpeed/2 * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + new Vector2(Mathf.Cos(rb.rotation * Mathf.Deg2Rad), Mathf.Sin(rb.rotation * Mathf.Deg2Rad)) * asteroidSpeed / 2 * Time.fixedDeltaTime);
         }
 
         playerPos = rb.position;
 
-        if(playerPos.x < -20f)  //doesn't do anything
-        {
-            //Respawn();
-        }
-
-        BodyPartsMovement();
-
-
-        //if (canShoot == false)
-        //{
-        //    shotTimer += Time.deltaTime;
-        //    if (shotTimer > fireRate)
-        //    {
-        //        canShoot = true;
-        //        shotTimer = 0;
-        //    }
-        //}
 
 
 
-
-        //Debug.Log(rb.rotation);
     }
 
     IEnumerator CreateBodyParts()
@@ -130,12 +118,6 @@ public class PlayerMovement : MonoBehaviour
 
         MarkerManager markerM = dragonBody[dragonBody.Count - 1].GetComponent<MarkerManager>();
 
-        //if (countUp == 0)
-        //{
-        //    markerM.ClearMarkerList();
-        //}
-
-        //markerM.ClearMarkerList();
 
         GameObject temp = Instantiate(bodyPartPrefab, markerM.markerList[0].position, markerM.markerList[0].rotation);
         dragonBody.Add(temp);
@@ -146,15 +128,6 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(CreateBodyParts());
         }
         
-
-        //countUp += Time.deltaTime;
-        //print("make new bodypart?");
-        //if (countUp >= distanceBetween)
-        //{
-        //    countUp = 0;
-        //    StartCoroutine(CreateBodyParts());
-
-        //}
 
         
     }

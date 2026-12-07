@@ -53,60 +53,60 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
             return null;
 
         // The original movement component still handles spawn initialization.
-        player.GetComponent<PlayerMovement>().enabled = false;
+        //player.GetComponent<PlayerMovement>().enabled = false;
         Rigidbody2D body = player.GetComponent<Rigidbody2D>();
         body.rotation = 0f;
         body.linearVelocity = initialVelocity;
         return body;
     }
 
-    private void FixedUpdate()
-    {
-        // Read each key set directly so the two PlayerInput instances cannot mask one another.
-        if (sharedKeyboard == null || !sharedKeyboard.added)
-            return;
+    //private void FixedUpdate()
+    //{
+    //    // Read each key set directly so the two PlayerInput instances cannot mask one another.
+    //    if (sharedKeyboard == null || !sharedKeyboard.added)
+    //        return;
 
-        ApplySteering(redBody, redSpeed, ref redDirection,
-            sharedKeyboard.aKey, sharedKeyboard.dKey, sharedKeyboard.sKey, sharedKeyboard.wKey);
-        ApplySteering(blueBody, blueSpeed, ref blueDirection,
-            sharedKeyboard.leftArrowKey, sharedKeyboard.rightArrowKey,
-            sharedKeyboard.downArrowKey, sharedKeyboard.upArrowKey);
-    }
+    //    ApplySteering(redBody, redSpeed, ref redDirection,
+    //        sharedKeyboard.aKey, sharedKeyboard.dKey, sharedKeyboard.sKey, sharedKeyboard.wKey);
+    //    ApplySteering(blueBody, blueSpeed, ref blueDirection,
+    //        sharedKeyboard.leftArrowKey, sharedKeyboard.rightArrowKey,
+    //        sharedKeyboard.downArrowKey, sharedKeyboard.upArrowKey);
+    //}
 
-    private static void ApplySteering(Rigidbody2D body, float speed, ref Vector2 direction,
-        KeyControl left, KeyControl right, KeyControl down, KeyControl up)
-    {
-        if (body == null)
-            return;
+    //private static void ApplySteering(Rigidbody2D body, float speed, ref Vector2 direction,
+    //    KeyControl left, KeyControl right, KeyControl down, KeyControl up)
+    //{
+    //    if (body == null)
+    //        return;
 
-        Vector2 input = new Vector2(
-            (right.isPressed ? 1 : 0) - (left.isPressed ? 1 : 0),
-            (up.isPressed ? 1 : 0) - (down.isPressed ? 1 : 0));
-        if (input.sqrMagnitude > 0f)
-            direction = input.normalized;
+    //    Vector2 input = new Vector2(
+    //        (right.isPressed ? 1 : 0) - (left.isPressed ? 1 : 0),
+    //        (up.isPressed ? 1 : 0) - (down.isPressed ? 1 : 0));
+    //    if (input.sqrMagnitude > 0f)
+    //        direction = input.normalized;
 
-        body.linearVelocity = direction * speed;
-    }
+    //    body.linearVelocity = direction * speed;
+    //}
 
-    private void OnPlayerJoined(PlayerInput player)
-    {
-        SelectNextPrefab();
-    }
+    //private void OnPlayerJoined(PlayerInput player)
+    //{
+    //    SelectNextPrefab();
+    //}
 
-    private void OnPlayerLeft(PlayerInput player)
-    {
-        if (player.playerIndex == 0)
-            redBody = null;
-        else if (player.playerIndex == 1)
-            blueBody = null;
+    //private void OnPlayerLeft(PlayerInput player)
+    //{
+    //    if (player.playerIndex == 0)
+    //        redBody = null;
+    //    else if (player.playerIndex == 1)
+    //        blueBody = null;
 
-        SelectNextPrefab();
-    }
+    //    SelectNextPrefab();
+    //}
 
-    private void SelectNextPrefab()
-    {
-        inputManager.playerPrefab = PlayerInput.GetPlayerByIndex(0) == null
-            ? redDragonPrefab
-            : blueDragonPrefab;
-    }
+    //private void SelectNextPrefab()
+    //{
+    //    inputManager.playerPrefab = PlayerInput.GetPlayerByIndex(0) == null
+    //        ? redDragonPrefab
+    //        : blueDragonPrefab;
+    //}
 }
