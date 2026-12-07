@@ -19,7 +19,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
         public Rigidbody2D Body;
         public Keyboard Keyboard;
         public float Heading;
-        public Vector2 Steering;
+        public int Turn;
     }
 
     private void Awake()
@@ -33,7 +33,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
             return;
 
         ReadSteering(0, 0f, ref red);
-        ReadSteering(1, 180f, ref blue);
+        ReadSteering(1, DragonKeyboardCruise.BlueSpriteHeading, ref blue);
     }
 
     private void ReadSteering(int playerIndex, float spriteHeading, ref SteeringState state)
@@ -53,11 +53,9 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
         }
         state.Keyboard = keyboard;
 
-        state.Steering = playerIndex == 0
-            ? new Vector2(Held(keyboard.dKey) - Held(keyboard.aKey),
-                Held(keyboard.wKey) - Held(keyboard.sKey))
-            : new Vector2(Held(keyboard.rightArrowKey) - Held(keyboard.leftArrowKey),
-                Held(keyboard.upArrowKey) - Held(keyboard.downArrowKey));
+        state.Turn = playerIndex == 0
+            ? Held(keyboard.sKey) - Held(keyboard.wKey)
+            : Held(keyboard.downArrowKey) - Held(keyboard.upArrowKey);
     }
 
     private static int Held(KeyControl key)
@@ -71,7 +69,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
             return;
 
         ApplySteering(ref red, 0f, red.Keyboard?.leftShiftKey.isPressed == true);
-        ApplySteering(ref blue, 180f, blue.Keyboard?.nKey.isPressed == true);
+        ApplySteering(ref blue, DragonKeyboardCruise.BlueSpriteHeading, blue.Keyboard?.nKey.isPressed == true);
     }
 
     private void ApplySteering(ref SteeringState state, float spriteHeading, bool boost)
@@ -82,12 +80,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
 
         // Cruise supplies the base speed. Steering changes the heading only while a key is held.
         float speed = body.linearVelocity.magnitude;
-        if (state.Steering != Vector2.zero)
-        {
-            float targetHeading = Mathf.Atan2(state.Steering.y, state.Steering.x) * Mathf.Rad2Deg;
-            state.Heading = Mathf.MoveTowardsAngle(state.Heading, targetHeading,
-                turnSpeed * Time.fixedDeltaTime);
-        }
+        state.Heading += state.Turn * turnSpeed * Time.fixedDeltaTime;
         body.rotation = state.Heading - spriteHeading;
         body.angularVelocity = 0f;
 
