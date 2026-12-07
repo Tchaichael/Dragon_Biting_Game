@@ -31,20 +31,16 @@ public sealed class DragonTailBite : MonoBehaviour
     {
         biteAudioSource = gameObject.AddComponent<AudioSource>();
         biteAudioSource.playOnAwake = false;
+        biteAudioSource.spatialBlend = 0f;
+        if (biteSound != null)
+            biteSound.LoadAudioData();
     }
 
-    private void OnPlayerJoined(PlayerInput player)
+    internal void ConnectBiteSound(PlayerInput player)
     {
         DragonHeadAnimation animation = player.GetComponentInChildren<DragonHeadAnimation>(true);
         if (animation != null)
             animation.BiteStarted += PlayBiteSound;
-    }
-
-    private void OnPlayerLeft(PlayerInput player)
-    {
-        DragonHeadAnimation animation = player.GetComponentInChildren<DragonHeadAnimation>(true);
-        if (animation != null)
-            animation.BiteStarted -= PlayBiteSound;
     }
 
     private void PlayBiteSound()

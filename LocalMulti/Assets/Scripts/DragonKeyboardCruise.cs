@@ -20,6 +20,7 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
     public float blueSpawnAngle = 180f;
 
     private PlayerInputManager inputManager;
+    private DragonTailBite tailBite;
     private GameObject redDragonPrefab;
     private Keyboard sharedKeyboard;
     private Rigidbody2D redBody;
@@ -28,6 +29,7 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
     private void Awake()
     {
         inputManager = GetComponent<PlayerInputManager>();
+        tailBite = GetComponent<DragonTailBite>();
         redDragonPrefab = inputManager.playerPrefab;
     }
 
@@ -61,6 +63,9 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
             controlScheme: "Keyboard&Mouse", pairWithDevice: sharedKeyboard);
         if (player == null)
             return null;
+
+        if (tailBite != null)
+            tailBite.ConnectBiteSound(player);
 
         // Apply the scene spawn settings after the prefab's Awake methods run.
         player.GetComponent<PlayerMovement>().enabled = false;
