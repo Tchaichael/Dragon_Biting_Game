@@ -10,6 +10,8 @@ public class MenuController : MonoBehaviour
 
     //[SerializeField] private PlayerReadyBar ready2;
 
+    [SerializeField] private Animation cameraAnim;
+
     private bool starting = false;
 
     void Update()
@@ -26,6 +28,7 @@ public class MenuController : MonoBehaviour
 
     void go_to_scene()
     {
+        cameraAnim.Play("startgamepan");
         StartCoroutine("test");
     }
 

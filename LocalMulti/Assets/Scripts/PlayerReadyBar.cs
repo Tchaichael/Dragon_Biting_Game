@@ -21,6 +21,8 @@ public class PlayerReadyBar : MonoBehaviour
 
     [SerializeField] private string readyText;
 
+    [SerializeField] private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,6 +47,7 @@ public class PlayerReadyBar : MonoBehaviour
                 return;
             }
             
+            audioSource.Play();
             animator.SetBool("working",true);
         }
 
