@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -84.5}
+  m_AnchoredPosition: {x: 0, y: -80.1}
   m_SizeDelta: {x: 280, y: 78}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &76703556
@@ -1620,7 +1620,7 @@ MonoBehaviour:
   m_NotificationBehavior: 0
   m_MaxPlayerCount: 2
   m_AllowJoining: 1
-  m_JoinBehavior: 1
+  m_JoinBehavior: 2
   m_PlayerJoinedEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -1703,6 +1703,10 @@ MonoBehaviour:
   blueDragonPrefab: {fileID: 7761225793277723390, guid: 5a8ff843fb264c60a3d778bf7485f380, type: 3}
   redSpeed: 5
   blueSpeed: 5
+  redSpawnPosition: {x: -9, y: 0}
+  redSpawnAngle: 15
+  blueSpawnPosition: {x: 9, y: 0}
+  blueSpawnAngle: 195
 --- !u!114 &1866524492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1731,6 +1735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragonTailBite
   blueBodySprite: {fileID: -5691673550927038468, guid: 888f7452bd014f16be585ca517ccf992, type: 3}
   blueTailSprite: {fileID: 2546012286669473307, guid: a776dafd5dc64d6a80e73531aaa24e48, type: 3}
+  biteSound: {fileID: 0}
 --- !u!114 &1866524494
 MonoBehaviour:
   m_ObjectHideFlags: 0

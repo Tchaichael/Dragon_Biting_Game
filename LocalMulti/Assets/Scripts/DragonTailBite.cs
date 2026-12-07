@@ -9,6 +9,7 @@ public sealed class DragonTailBite : MonoBehaviour
 {
     [SerializeField] private Sprite blueBodySprite;
     [SerializeField] private Sprite blueTailSprite;
+    [SerializeField] private AudioClip biteSound;
 
     public event Action<bool> BiteSucceeded;
 
@@ -24,6 +25,13 @@ public sealed class DragonTailBite : MonoBehaviour
     private readonly List<Segment> chain = new List<Segment>();
     private PlayerInput redPlayer;
     private PlayerInput owner;
+    private AudioSource biteAudioSource;
+
+    private void Awake()
+    {
+        biteAudioSource = gameObject.AddComponent<AudioSource>();
+        biteAudioSource.playOnAwake = false;
+    }
 
     private void Update()
     {
@@ -97,6 +105,10 @@ public sealed class DragonTailBite : MonoBehaviour
         Keyboard keyboard = attacker.GetDevice<Keyboard>();
         if (keyboard == null || !(isBlue ? keyboard.mKey : keyboard.zKey).wasPressedThisFrame)
             return;
+
+        if (biteSound != null)
+            biteAudioSource.PlayOneShot(biteSound);
+
 
         Collider2D tail = chain[chain.Count - 1].Collider;
         Transform headVisual = attacker.transform.Find("PlayerVisual");

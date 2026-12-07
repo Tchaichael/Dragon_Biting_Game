@@ -33,7 +33,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
             return;
 
         ReadSteering(0, 0f, ref red);
-        ReadSteering(1, 180f, ref blue);
+        ReadSteering(1, DragonKeyboardCruise.BlueSpriteHeading, ref blue);
     }
 
     private void ReadSteering(int playerIndex, float spriteHeading, ref SteeringState state)
@@ -71,7 +71,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
             return;
 
         ApplySteering(ref red, 0f, red.Keyboard?.leftShiftKey.isPressed == true);
-        ApplySteering(ref blue, 180f, blue.Keyboard?.nKey.isPressed == true);
+        ApplySteering(ref blue, DragonKeyboardCruise.BlueSpriteHeading, blue.Keyboard?.nKey.isPressed == true);
     }
 
     private void ApplySteering(ref SteeringState state, float spriteHeading, bool boost)
