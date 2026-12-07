@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6442858361550605292}
   - component: {fileID: 167512800727812658}
+  - component: {fileID: 7078824496359852312}
   - component: {fileID: 293342684845950566}
   m_Layer: 0
   m_Name: PlayerVisual
@@ -315,3 +316,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1, y: 1.1}
   m_EdgeRadius: 0
+--- !u!114 &7078824496359852312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665445954828610498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 531683c5d5754cfd9c59062e55e987d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: -7039346263998119022, guid: 04553c84aec6437492d73c29c169b4c2, type: 3}
+  - {fileID: 4034655425884458041, guid: 91fa630826a647329d2a6e484dbf4340, type: 3}
+  - {fileID: 8202063670370841967, guid: a33bd76ae5294c40970b4a6d915ac5bf, type: 3}
+  - {fileID: -3080689384167312071, guid: 8bc024fafa374226a75d5f07c51b2370, type: 3}
+  animationKey: 27

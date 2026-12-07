@@ -71,7 +71,7 @@ public sealed class DragonKeyboardBoostAndFacing : MonoBehaviour
             return;
 
         ApplySteering(ref red, 0f, red.Keyboard?.leftShiftKey.isPressed == true);
-        ApplySteering(ref blue, 180f, blue.Keyboard?.rightShiftKey.isPressed == true);
+        ApplySteering(ref blue, 180f, blue.Keyboard?.nKey.isPressed == true);
     }
 
     private void ApplySteering(ref SteeringState state, float spriteHeading, bool boost)

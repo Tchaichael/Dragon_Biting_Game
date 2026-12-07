@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: eba63b854a63a0d4fb1800f7fe7567d0
+guid: 05a1c513b72e3af42b2fe8b8c1c8c329
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 705735199406425949
-    second: 0cff8cb6c8105bff7d9949273b24daf8_0
+      213: -3080689384167312071
+    second: IMG_8079_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 0cff8cb6c8105bff7d9949273b24daf8_0
+      name: IMG_8079_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 70
+        y: 50
+        width: 896
+        height: 750
+      alignment: 9
+      pivot: {x: 0.5, y: 0.58533335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d570c1abc664bc900800000000000000
-      internalID: 705735199406425949
+      spriteID: 935f369c3513f35d0800000000000000
+      internalID: -3080689384167312071
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      0cff8cb6c8105bff7d9949273b24daf8_0: 705735199406425949
+      IMG_8079_0: -3080689384167312071
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

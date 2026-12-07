@@ -2473,7 +2473,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RED DRAGON WINS
+  m_text: RED DRAGON WINS!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
@@ -2686,7 +2686,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BLUE DRAGON WINS
+  m_text: BLUE DRAGON WINS!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
@@ -2899,7 +2899,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DRAW
+  m_text: TIE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
   m_sharedMaterial: {fileID: -5110102464811747925, guid: bec5f2aeb74876540854cb372a9b72b9, type: 2}
