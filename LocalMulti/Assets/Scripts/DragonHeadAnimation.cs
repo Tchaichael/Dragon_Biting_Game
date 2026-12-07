@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,8 @@ public sealed class DragonHeadAnimation : MonoBehaviour
 
     [SerializeField] private Sprite[] frames;
     [SerializeField] private Key animationKey = Key.Z;
+
+    public event Action BiteStarted;
 
     private SpriteRenderer headRenderer;
     private float framePosition;
@@ -47,7 +50,7 @@ public sealed class DragonHeadAnimation : MonoBehaviour
             replayAfterEntrance = true;
         else if (pressed)
         {
-            Play(KeyPressRepetitions, frames.Length - 1);
+            PlayBite();
             return;
         }
 
@@ -68,8 +71,14 @@ public sealed class DragonHeadAnimation : MonoBehaviour
         if (replayAfterEntrance)
         {
             replayAfterEntrance = false;
-            Play(KeyPressRepetitions, frames.Length - 1);
+            PlayBite();
         }
+    }
+
+    private void PlayBite()
+    {
+        Play(KeyPressRepetitions, frames.Length - 1);
+        BiteStarted?.Invoke();
     }
 
     private void Play(int repetitions, int startFrame)

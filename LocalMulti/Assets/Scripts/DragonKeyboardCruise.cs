@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(PlayerInputManager))]
@@ -25,8 +24,6 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
     private Keyboard sharedKeyboard;
     private Rigidbody2D redBody;
     private Rigidbody2D blueBody;
-    private Vector2 redDirection;
-    private Vector2 blueDirection;
 
     private void Awake()
     {
@@ -43,16 +40,14 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
         sharedKeyboard = keyboard;
         if (PlayerInput.GetPlayerByIndex(0) == null)
         {
-            redDirection = DirectionFromAngle(redSpawnAngle);
             redBody = JoinKeyboardDragon(0, redDragonPrefab, redSpawnPosition, redSpawnAngle,
-                redDirection * redSpeed);
+                DirectionFromAngle(redSpawnAngle) * redSpeed);
         }
 
         if (PlayerInput.GetPlayerByIndex(1) == null)
         {
-            blueDirection = DirectionFromAngle(blueSpawnAngle);
             blueBody = JoinKeyboardDragon(1, blueDragonPrefab, blueSpawnPosition,
-                blueSpawnAngle - BlueSpriteHeading, blueDirection * blueSpeed);
+                blueSpawnAngle - BlueSpriteHeading, DirectionFromAngle(blueSpawnAngle) * blueSpeed);
         }
 
         Physics2D.SyncTransforms();
@@ -83,30 +78,19 @@ public sealed class DragonKeyboardCruise : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Read each key set directly so the two PlayerInput instances cannot mask one another.
         if (sharedKeyboard == null || !sharedKeyboard.added)
             return;
 
-        ApplySteering(redBody, redSpeed, ref redDirection,
-            sharedKeyboard.aKey, sharedKeyboard.dKey, sharedKeyboard.sKey, sharedKeyboard.wKey);
-        ApplySteering(blueBody, blueSpeed, ref blueDirection,
-            sharedKeyboard.leftArrowKey, sharedKeyboard.rightArrowKey,
-            sharedKeyboard.downArrowKey, sharedKeyboard.upArrowKey);
+        ApplyCruise(redBody, redSpeed, 0f);
+        ApplyCruise(blueBody, blueSpeed, BlueSpriteHeading);
     }
 
-    private static void ApplySteering(Rigidbody2D body, float speed, ref Vector2 direction,
-        KeyControl left, KeyControl right, KeyControl down, KeyControl up)
+    private static void ApplyCruise(Rigidbody2D body, float speed, float spriteHeading)
     {
         if (body == null)
             return;
 
-        Vector2 input = new Vector2(
-            (right.isPressed ? 1 : 0) - (left.isPressed ? 1 : 0),
-            (up.isPressed ? 1 : 0) - (down.isPressed ? 1 : 0));
-        if (input.sqrMagnitude > 0f)
-            direction = input.normalized;
-
-        body.linearVelocity = direction * speed;
+        body.linearVelocity = DirectionFromAngle(body.rotation + spriteHeading) * speed;
     }
 
     private void OnPlayerJoined(PlayerInput player)

@@ -33,6 +33,26 @@ public sealed class DragonTailBite : MonoBehaviour
         biteAudioSource.playOnAwake = false;
     }
 
+    private void OnPlayerJoined(PlayerInput player)
+    {
+        DragonHeadAnimation animation = player.GetComponentInChildren<DragonHeadAnimation>(true);
+        if (animation != null)
+            animation.BiteStarted += PlayBiteSound;
+    }
+
+    private void OnPlayerLeft(PlayerInput player)
+    {
+        DragonHeadAnimation animation = player.GetComponentInChildren<DragonHeadAnimation>(true);
+        if (animation != null)
+            animation.BiteStarted -= PlayBiteSound;
+    }
+
+    private void PlayBiteSound()
+    {
+        if (isActiveAndEnabled && biteSound != null)
+            biteAudioSource.PlayOneShot(biteSound);
+    }
+
     private void Update()
     {
         PlayerInput red = PlayerInput.GetPlayerByIndex(0);
@@ -105,9 +125,6 @@ public sealed class DragonTailBite : MonoBehaviour
         Keyboard keyboard = attacker.GetDevice<Keyboard>();
         if (keyboard == null || !(isBlue ? keyboard.mKey : keyboard.zKey).wasPressedThisFrame)
             return;
-
-        if (biteSound != null)
-            biteAudioSource.PlayOneShot(biteSound);
 
 
         Collider2D tail = chain[chain.Count - 1].Collider;

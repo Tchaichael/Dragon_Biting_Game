@@ -1735,7 +1735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragonTailBite
   blueBodySprite: {fileID: -5691673550927038468, guid: 888f7452bd014f16be585ca517ccf992, type: 3}
   blueTailSprite: {fileID: 2546012286669473307, guid: a776dafd5dc64d6a80e73531aaa24e48, type: 3}
-  biteSound: {fileID: 0}
+  biteSound: {fileID: 8300000, guid: 5506377a0abb7ae438c4e8fbd6499760, type: 3}
 --- !u!114 &1866524494
 MonoBehaviour:
   m_ObjectHideFlags: 0
