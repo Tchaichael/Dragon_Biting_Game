@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-//using UnityEngine.T;
+using TMPro;
 
 public class PlayerReadyBar : MonoBehaviour
 {
     [SerializeField] private RectTransform rectTransform;
     private ParticleSystem particleSys;
     private Animator animator;
-    private GameObject text;
+    private TMP_Text TMP;
 
     [SerializeField] private int waitSeconds;
     private float currentWaitSeconds;
@@ -19,6 +19,8 @@ public class PlayerReadyBar : MonoBehaviour
 
     public bool ready = false;
 
+    [SerializeField] private string readyText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,7 +30,7 @@ public class PlayerReadyBar : MonoBehaviour
         startWidth = rectTransform.rect.width;
 
         animator = GetComponent<Animator>();
-        text = gameObject.transform.GetChild(1).gameObject;
+        TMP = gameObject.transform.GetChild(1).gameObject.GetComponent<TMP_Text>();
 
         currentWaitSeconds = waitSeconds;
     }
@@ -60,6 +62,7 @@ public class PlayerReadyBar : MonoBehaviour
             if (currentWaitSeconds <= 0) {
                 ready = true;
                 animator.SetTrigger("finished");
+                TMP.text = readyText;
                 //Destroy(gameObject);
             }
         }

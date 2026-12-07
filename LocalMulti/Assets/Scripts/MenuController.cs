@@ -32,7 +32,7 @@ public class MenuController : MonoBehaviour
     IEnumerator test()
     {
         yield return new WaitForSeconds(1);
-        //SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("SampleScene");
         //print("button pressed");
         //return;
     }
