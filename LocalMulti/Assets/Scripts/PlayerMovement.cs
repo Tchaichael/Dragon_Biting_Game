@@ -1,6 +1,8 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
+using System.Collections;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -11,11 +13,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 playerPos;
 
     private float velocity;
-    private float shotTimer;
+    private float shotTimer; //this too bro
 
-    private bool canShoot;
+    private bool canShoot; //this three
 
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private GameObject bulletPrefab; //i need to remove this
 
     [SerializeField] private float fireRate;
 
@@ -29,24 +31,48 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float asteroidSpawnX;
 
+    [SerializeField] int bodyParts = 5;
+
+    [SerializeField] GameObject bodyPartPrefab;
+
+    [SerializeField] Sprite tailPrefab;
+
+    List <GameObject> dragonBody = new List<GameObject>();
+
+    [SerializeField] private float distanceBetween = .2f;
+
+    float countUp = 0;
+
 
     private void Awake()
     {
+        Debug.Log("hi");
         controls = GetComponent<Controls>();
         rb = GetComponent<Rigidbody2D>();
         canShoot = true;
 
-        if (controls.asteroid == true)
+        dragonBody.Add(this.gameObject);
+
+        if (controls.asteroid == true) //this is just checking if player two i should really rename it
         {
             this.gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 180);
         }
+
+        StartCoroutine(CreateBodyParts());
     }
 
-    
 
-    // Update is called once per frame
+
+    // FIXED update is not called once per frame :3
     private void FixedUpdate()
     {
+        
+
+        //if (bodyParts.Count > 0)
+        //{
+        //    CreateBodyParts();
+        //}
+
         Vector2 clampedMove = Vector2.ClampMagnitude(controls.Move(), 1f);
         //velocity = controls.Move().normalized * speed;
 
@@ -55,7 +81,7 @@ public class PlayerMovement : MonoBehaviour
         velocity = tempVelocity.y;
 
 
-        if (controls.asteroid == false)  //Spaceship control
+        if (controls.asteroid == false)  //player one
         {
             //rb.MovePosition(rb.position + new Vector2(0,(velocity * speed) * Time.fixedDeltaTime));
             rb.rotation = (rb.rotation + (velocity * 50) * Time.fixedDeltaTime * asteroidTurnSpeed);
@@ -63,7 +89,7 @@ public class PlayerMovement : MonoBehaviour
             rb.MovePosition(rb.position + new Vector2(Mathf.Cos(rb.rotation * Mathf.Deg2Rad), Mathf.Sin(rb.rotation * Mathf.Deg2Rad)) * asteroidSpeed / 2 * Time.fixedDeltaTime);
 
         }
-        else   //asteroid control
+        else   //player two, switchingt directions that's about it
         {
             rb.rotation = (rb.rotation + (velocity * -50) * Time.fixedDeltaTime * asteroidTurnSpeed);
             //rb.AddRelativeForceX(-speed * Time.fixedDeltaTime);
@@ -72,21 +98,23 @@ public class PlayerMovement : MonoBehaviour
 
         playerPos = rb.position;
 
-        if(playerPos.x < -20f)  //respawn when going out of border (should probably be a variable)
+        if(playerPos.x < -20f)  //doesn't do anything
         {
-            Respawn();
+            //Respawn();
         }
 
+        BodyPartsMovement();
 
-        if (canShoot == false)
-        {
-            shotTimer += Time.deltaTime;
-            if (shotTimer > fireRate)
-            {
-                canShoot = true;
-                shotTimer = 0;
-            }
-        }
+
+        //if (canShoot == false)
+        //{
+        //    shotTimer += Time.deltaTime;
+        //    if (shotTimer > fireRate)
+        //    {
+        //        canShoot = true;
+        //        shotTimer = 0;
+        //    }
+        //}
 
 
 
@@ -94,30 +122,69 @@ public class PlayerMovement : MonoBehaviour
         //Debug.Log(rb.rotation);
     }
 
-    void Update()
+    IEnumerator CreateBodyParts()
     {
-
         
 
-        //if (controls.Shoot() == true)
+        yield return new WaitForSeconds(distanceBetween);
+
+        MarkerManager markerM = dragonBody[dragonBody.Count - 1].GetComponent<MarkerManager>();
+
+        //if (countUp == 0)
         //{
-        //    if (controls.asteroid == false)
-        //    {
-        //        if (canShoot == true)
-        //        {
-        //            Debug.Log("shot");
-        //            Shooting();
-        //            canShoot = false;
-        //        }
-                
-        //    }
+        //    markerM.ClearMarkerList();
         //}
+
+        //markerM.ClearMarkerList();
+
+        GameObject temp = Instantiate(bodyPartPrefab, markerM.markerList[0].position, markerM.markerList[0].rotation);
+        dragonBody.Add(temp);
+        bodyParts--;
+        temp.GetComponent<MarkerManager>().ClearMarkerList();
+        if (bodyParts > 0)
+        {
+            StartCoroutine(CreateBodyParts());
+        }
         
+
+        //countUp += Time.deltaTime;
+        //print("make new bodypart?");
+        //if (countUp >= distanceBetween)
+        //{
+        //    countUp = 0;
+        //    StartCoroutine(CreateBodyParts());
+
+        //}
+
+        
+    }
+
+    void BodyPartsMovement()
+    {
+        if (dragonBody.Count > 1)
+        {
+            for (int i = 1; i < dragonBody.Count; i++)
+            {
+                MarkerManager markM = dragonBody[i - 1].GetComponent<MarkerManager>();
+                dragonBody[i].transform.position = markM.markerList[0].position;
+                dragonBody[i].transform.rotation = markM.markerList[0].rotation;
+                markM.markerList.RemoveAt(0);
+
+                //if (i == dragonBody.Count - 1)
+                //{
+                //    dragonBody[i].GetComponent<SpriteRenderer>().sprite = tailPrefab;
+                //}
+            }
+        }
     }
 
     
 
-    public void CheckClass() //checking spawn for different type of player
+    
+
+    
+
+    public void CheckClass() //checking spawn for player one and two
     {
         if (controls.asteroid == true)
         {
@@ -129,21 +196,21 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void Shooting()
-    {
-        GameObject bullet = Instantiate(bulletPrefab, new Vector2(rb.position.x + 1, rb.position.y), Quaternion.identity);
-    }
+    //private void Shooting()
+    //{
+    //    GameObject bullet = Instantiate(bulletPrefab, new Vector2(rb.position.x + 1, rb.position.y), Quaternion.identity);
+    //}
 
     
 
-    private void Respawn()
-    {
-        if (controls.gameManager.asteroidLeft <= 0)
-        {
-            Destroy(gameObject);
-        }
-        rb.transform.position = new Vector2(asteroidSpawnX, (Random.Range(-9, 9)));
-    }
+    //private void Respawn()
+    //{
+    //    if (controls.gameManager.asteroidLeft <= 0)
+    //    {
+    //        Destroy(gameObject);
+    //    }
+    //    rb.transform.position = new Vector2(asteroidSpawnX, (Random.Range(-9, 9)));
+    //}
 
 
     void OnTriggerEnter2D(Collider2D collision)   //collide with player or bullet

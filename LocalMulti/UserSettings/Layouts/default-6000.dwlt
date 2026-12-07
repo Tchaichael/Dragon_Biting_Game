@@ -326,8 +326,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1290
-    y: 79
+    x: 1291
+    y: 24
     width: 250
     height: 626
   m_SerializedDataModeController:
@@ -432,7 +432,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 43
+    y: 0
     width: 1920
     height: 36
   m_SerializedDataModeController:
@@ -728,7 +728,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 271
     height: 626
   m_SerializedDataModeController:
@@ -808,8 +808,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 272
-    y: 79
+    x: 273
+    y: 24
     width: 1016
     height: 626
   m_SerializedDataModeController:
@@ -1330,7 +1330,7 @@ MonoBehaviour:
   m_Position:
     m_Target: {x: -1.544706, y: -0.7800425, z: 10.278017}
     speed: 2
-    m_Value: {x: -3.915429, y: 0.95810217, z: -0.033214156}
+    m_Value: {x: -1.544706, y: -0.7800425, z: 10.278017}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1383,7 +1383,7 @@ MonoBehaviour:
   m_Size:
     m_Target: 8.546361
     speed: 2
-    m_Value: 6.163749
+    m_Value: 8.546361
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1446,7 +1446,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 731
+    y: 676
     width: 1541
     height: 255
   m_SerializedDataModeController:
@@ -1500,9 +1500,7 @@ MonoBehaviour:
       m_rawData: 1099511666819
     m_ExpandedIDs:
     - m_rawData: 0
-    - m_rawData: 6442450943
-    - m_rawData: 1099511666819
-    - m_rawData: 1099511671954
+    - m_rawData: 1099511655959
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1536,9 +1534,7 @@ MonoBehaviour:
       m_rawData: 0
     m_ExpandedIDs:
     - m_rawData: 0
-    - m_rawData: 6442450943
-    - m_rawData: 1099511666819
-    - m_rawData: 1099511671954
+    - m_rawData: 1099511655959
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1624,8 +1620,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1542
-    y: 79
+    x: 1543
+    y: 24
     width: 377
     height: 907
   m_SerializedDataModeController:
