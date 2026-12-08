@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "name": "SlingshotActions",
+    "maps": [
+        {
+            "name": "ClickDrag",
+            "id": "5f36b2e4-4329-4458-babe-7737961d4dec",
+            "actions": [
+                {
+                    "name": "ClickHoldRelease",
+                    "type": "Button",
+                    "id": "d1085a4f-a10d-40eb-8d62-86b2bad50aea",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "e72a5b85-3d05-4551-a784-b117ae7bd678",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ClickHoldRelease",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dd756c9c-5014-4796-873b-05b941e77680",
+                    "path": "<Mouse>/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ClickHoldRelease",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
