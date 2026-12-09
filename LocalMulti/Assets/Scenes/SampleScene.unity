@@ -421,21 +421,30 @@ LineRenderer:
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
-  - {x: 8.13, y: 4.98, z: 0}
+  - {x: 10, y: 10, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 0.1
     widthCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.010753632
-        value: 0.320755
+        time: 0
+        value: 1
         inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        outSlope: -0.7945145
+        tangentMode: 65
         weightedMode: 0
         inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0.20548552
+        inSlope: -0.7945145
+        outSlope: 0
+        tangentMode: 5
+        weightedMode: 0
+        inWeight: 0.3127413
         outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -471,13 +480,13 @@ LineRenderer:
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
-    numCapVertices: 0
+    numCapVertices: 1
     alignment: 0
     textureMode: 0
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
-  m_UseWorldSpace: 1
+  m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
 --- !u!4 &561895510
@@ -489,7 +498,7 @@ Transform:
   m_GameObject: {fileID: 561895508}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.78, y: -1.57, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -647,6 +656,18 @@ PrefabInstance:
       propertyPath: bodyPartPrefab
       value: 
       objectReference: {fileID: 3332631564843552357, guid: 9151ff62d8264794baf80b36c6eeef6b, type: 3}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_AngularDamping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4172212074474257661, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.030254
@@ -736,6 +757,18 @@ PrefabInstance:
       propertyPath: slingShot
       value: 
       objectReference: {fileID: 1945718101}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120804744895518497, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_AngularDamping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4172212074474257661, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.428486
@@ -779,6 +812,14 @@ PrefabInstance:
     - target: {fileID: 4907407974815513328, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: asteroid
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404774785898981625, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_Size.x
+      value: 1.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 7308871633898074545, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7761225793277723390, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: m_Name
@@ -850,7 +891,7 @@ Transform:
   m_GameObject: {fileID: 871040010}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.5, y: -0.2, z: 0}
+  m_LocalPosition: {x: -25.5, y: 2.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -900,7 +941,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 10, y: 26}
   m_EdgeRadius: 0
 --- !u!1 &871040020
 GameObject:
@@ -928,7 +969,7 @@ Transform:
   m_GameObject: {fileID: 871040020}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.5, y: -0.2, z: 0}
+  m_LocalPosition: {x: 24.4, y: 1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -978,7 +1019,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 10, y: 26}
   m_EdgeRadius: 0
 --- !u!1 &871040030
 GameObject:
@@ -1006,7 +1047,7 @@ Transform:
   m_GameObject: {fileID: 871040030}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 11.8, z: 0}
+  m_LocalPosition: {x: -0.5, y: 16.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1056,7 +1097,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 44, y: 2}
+  m_Size: {x: 44, y: 10}
   m_EdgeRadius: 0
 --- !u!1 &871040040
 GameObject:
@@ -1084,7 +1125,7 @@ Transform:
   m_GameObject: {fileID: 871040040}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: -7, z: 0}
+  m_LocalPosition: {x: -0.5, y: -11, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1134,7 +1175,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 44, y: 2}
+  m_Size: {x: 44, y: 10}
   m_EdgeRadius: 0
 --- !u!1 &871050000
 GameObject:
@@ -3357,7 +3398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 175cb6ed25ede4381b3e919c1912d960, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlingshotPrototype
-  launchPower: 50
+  launchPower: 20
   cam: {fileID: 1239211089}
   throwable: {fileID: 355834321}
   pointHint: {fileID: 561895509}
