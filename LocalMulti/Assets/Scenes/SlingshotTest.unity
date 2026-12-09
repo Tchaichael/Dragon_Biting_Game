@@ -154,8 +154,6 @@ MonoBehaviour:
   cam: {fileID: 1425341197}
   throwable: {fileID: 1295260854}
   pointHint: {fileID: 1360061827}
-  boundsX: 0.9
-  boundsY: 0.9
 --- !u!61 &517092983
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -581,7 +579,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -617,10 +615,19 @@ LineRenderer:
         time: 0
         value: 1
         inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        outSlope: -0.7945145
+        tangentMode: 65
         weightedMode: 0
         inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0.20548552
+        inSlope: -0.7945145
+        outSlope: 0
+        tangentMode: 5
+        weightedMode: 0
+        inWeight: 0.3127413
         outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -656,7 +663,7 @@ LineRenderer:
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
-    numCapVertices: 0
+    numCapVertices: 1
     alignment: 0
     textureMode: 0
     textureScale: {x: 1, y: 1}

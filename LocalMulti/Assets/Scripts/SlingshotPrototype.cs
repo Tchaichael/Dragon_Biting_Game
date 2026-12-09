@@ -20,9 +20,6 @@ public class SlingshotPrototype : MonoBehaviour
     public Rigidbody2D throwable;
     [SerializeField] private LineRenderer pointHint;
 
-    [SerializeField, Range(0.05f, 1f)] private float boundsX = 0.6f;
-    [SerializeField, Range(0.05f, 1f)] private float boundsY = 0.7f;
-
     private bool mouseIsDown = false;
 
     void Start()
@@ -46,11 +43,14 @@ public class SlingshotPrototype : MonoBehaviour
         Vector3 mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
 
         //updates the guidline thing although this is the most janky part
-        pointHint.SetPosition(0,throwable.gameObject.transform.position);
+        
         Vector3 hintPos = new Vector3(mousePos.x,mousePos.y,0) - throwable.gameObject.transform.position;
-
+        
        //clamps length of hint line to be within a portion of the screen, numbers may need to be adjusted for the actual play arena 
         hintPos = ClampVector3(hintPos, new Vector3(-8,-4.5f,0), new Vector3(8,4.5f,0));
+
+
+        pointHint.SetPosition(0,Vector3.Lerp(throwable.gameObject.transform.position,-hintPos,0.2f));
 
         pointHint.SetPosition(1,new Vector3(-hintPos.x,-hintPos.y,0));
     }
