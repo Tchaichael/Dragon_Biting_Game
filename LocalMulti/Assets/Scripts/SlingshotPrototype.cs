@@ -49,7 +49,7 @@ public class SlingshotPrototype : MonoBehaviour
         Vector3 hintPos = new Vector3(mousePos.x,mousePos.y,0) - throwable.gameObject.transform.position;
         
        //clamps length of hint line to be within a portion of the screen, numbers may need to be adjusted for the actual play arena 
-        hintPos = ClampVector3(hintPos, new Vector3(-8,-4.5f,0), new Vector3(8,4.5f,0));
+        //hintPos = ClampVector3(hintPos, new Vector3(-8,-4.5f,0), new Vector3(8,4.5f,0));
 
 
         pointHint.SetPosition(0,Vector3.Lerp(throwable.gameObject.transform.position,-hintPos,0.2f));
