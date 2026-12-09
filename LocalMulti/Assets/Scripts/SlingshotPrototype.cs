@@ -22,6 +22,8 @@ public class SlingshotPrototype : MonoBehaviour
 
     private bool mouseIsDown = false;
 
+
+
     void Start()
     {
         pointHint.gameObject.SetActive(false);
