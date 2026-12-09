@@ -253,7 +253,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void GotTouched()
     {
-        DragonRoundResults.Instance.RecordBite(controls.asteroid);
+        DragonRoundResults.Instance.RecordBite(!controls.asteroid);
 
         foreach (GameObject dragonBodyPart in dragonBody)
         {
