@@ -38,7 +38,7 @@ public class SlingshotPrototype : MonoBehaviour
         Vector3 mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
-        mousePos = ClampVector3(mousePos, new Vector3(-30,-17,0), new Vector3(30,17,0));
+        mousePos = ClampVector3(mousePos, new Vector3(-30,-16,0), new Vector3(30,16,0));
 
         cursor.transform.position = mousePos;
 
@@ -81,7 +81,7 @@ public class SlingshotPrototype : MonoBehaviour
 
         //Vector2 direction = target.position - transform.position;
         var rotationVar = Quaternion.FromToRotation(Vector3.up, heading);
-        rotationVar *= Quaternion.Euler(0, 0, -90);
+        rotationVar *= Quaternion.Euler(0, 0, 90);
         throwable.gameObject.transform.rotation = rotationVar;
     }
 
