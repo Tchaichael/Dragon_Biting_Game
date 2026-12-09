@@ -19,8 +19,17 @@ public sealed class DragonRoundResults : MonoBehaviour
     private bool ended;
     private float timeScaleBeforeEnding;
 
+    public static DragonRoundResults Instance { get; private set; }
+
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
         redIcons.ShowScore(0);
         blueIcons.ShowScore(0);
         redWinPanel.SetActive(false);
@@ -38,7 +47,7 @@ public sealed class DragonRoundResults : MonoBehaviour
             Time.timeScale = timeScaleBeforeEnding;
     }
 
-    private void RecordBite(bool isBlue)
+    public void RecordBite(bool isBlue)
     {
         if (isBlue)
             blueIcons.ShowScore(++blueScore);

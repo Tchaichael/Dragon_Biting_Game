@@ -1,9 +1,10 @@
+using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
-using System.Collections.Generic;
-using System.Collections;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using static UnityEditor.Progress;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -55,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
 
         dragonBody.Add(this.gameObject);
 
-        if (controls.asteroid == true) //this is just checking if player two i should really rename it
+        if (controls.asteroid == false) //this is just checking if player two i should really rename it
         {
             this.gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 180);
         }
@@ -78,7 +79,6 @@ public class PlayerMovement : MonoBehaviour
     // FIXED update is not called once per frame :3
     void FixedUpdate()
     {
-        print("i'm updating");
 
         BodyPartsMovement();
 
@@ -88,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
 
         tempVelocity = controls.Move();
 
-        velocity = tempVelocity.y;
+        velocity = tempVelocity.x;
 
 
         if (controls.asteroid == false)  //player one
@@ -126,6 +126,11 @@ public class PlayerMovement : MonoBehaviour
         if (bodyParts > 0)
         {
             StartCoroutine(CreateBodyParts());
+        }
+        else
+        {
+            temp.GetComponent<SpriteRenderer>().sprite = tailPrefab;
+            temp.AddComponent<TailHitboxScript>().Owner = this;
         }
         
 
@@ -188,24 +193,39 @@ public class PlayerMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)   //collide with player or bullet
     {
-        print("contacted");
+        if (collision.TryGetComponent<TailHitboxScript>(out TailHitboxScript tail))
+        {
+            if (tail.Owner == this) return;
+
+
+            bodyParts = tail.Owner.dragonBody.Count;
+
+            
+
+            tail.Owner.GotTouched();
+
+
+            GetComponent<MarkerManager>().ClearMarkerList();
+
+            StartCoroutine(CreateBodyParts());
+        }
         //if (controls.asteroid == true)
         //{
-        if (collision.gameObject.CompareTag("Player"))  //hit player
-            {
-                //Respawn();
-                //controls.gameManager.shipLives--;
-                //Debug.Log("Lives: " + controls.gameManager.shipLives);
-                //if (controls.gameManager.shipLives <= 0)
-                //{
-                //    Destroy(collision.gameObject);
-                //}
-                print("hi");
-                controls.asteroid = false;
-                collision.gameObject.GetComponent<Controls>().asteroid = true;
+        //if (collision.gameObject.CompareTag("Player"))  //hit player
+        //    {
+        //        //Respawn();
+        //        //controls.gameManager.shipLives--;
+        //        //Debug.Log("Lives: " + controls.gameManager.shipLives);
+        //        //if (controls.gameManager.shipLives <= 0)
+        //        //{
+        //        //    Destroy(collision.gameObject);
+        //        //}
+        //        print("hi");
+        //        controls.asteroid = false;
+        //        collision.gameObject.GetComponent<Controls>().asteroid = true;
 
 
-            }
+            //    }
             //else if (collision.gameObject.CompareTag("Bullet"))  //hit bullet
             //{
             //    Destroy(collision.gameObject);
@@ -214,9 +234,25 @@ public class PlayerMovement : MonoBehaviour
             //    Debug.Log("Asteroids Remain: " + controls.gameManager.asteroidLeft);
 
             //}
-        //}
+            //}
 
-        
+
+    }
+
+    public void GotTouched()
+    {
+        DragonRoundResults.Instance.RecordBite(controls.asteroid);
+
+        foreach (GameObject dragonBodyPart in dragonBody)
+        {
+            if (dragonBodyPart != null && dragonBodyPart != dragonBody[0])
+            {
+                Destroy(dragonBodyPart);
+            }
+        }
+        dragonBody.Clear();
+
+        dragonBody.Add(this.gameObject);
     }
 
 
