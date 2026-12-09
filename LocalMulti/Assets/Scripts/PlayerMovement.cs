@@ -45,6 +45,10 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float distanceBetween = .2f;
 
+    [SerializeField] private SlingshotPrototype slingShot;
+
+    private bool isDragon;
+
 
 
     private void Awake()
@@ -55,6 +59,8 @@ public class PlayerMovement : MonoBehaviour
         canShoot = true;
 
         dragonBody.Add(this.gameObject);
+
+        isDragon = !controls.asteroid;
 
         if (controls.asteroid == false) //this is just checking if player two i should really rename it
         {
@@ -90,8 +96,10 @@ public class PlayerMovement : MonoBehaviour
 
         velocity = tempVelocity.x;
 
+        if (!isDragon) return;
 
-        if (controls.asteroid == false)  //player one
+
+        if (controls.asteroid == true)  //player one
         {
             rb.rotation = (rb.rotation + (velocity * 50) * Time.fixedDeltaTime * asteroidTurnSpeed);
             rb.MovePosition(rb.position + new Vector2(Mathf.Cos(rb.rotation * Mathf.Deg2Rad), Mathf.Sin(rb.rotation * Mathf.Deg2Rad)) * asteroidSpeed / 2 * Time.fixedDeltaTime);
@@ -197,10 +205,14 @@ public class PlayerMovement : MonoBehaviour
         {
             if (tail.Owner == this) return;
 
+            isDragon = true;
+
+            tail.Owner.isDragon = false;
+
+            slingShot.throwable = tail.Owner.gameObject.GetComponent<Rigidbody2D>();
 
             bodyParts = tail.Owner.dragonBody.Count;
 
-            
 
             tail.Owner.GotTouched();
 
