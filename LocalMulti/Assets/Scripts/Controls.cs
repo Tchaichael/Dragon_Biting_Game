@@ -28,24 +28,24 @@ public class Controls : MonoBehaviour
         gameManager = GameObject.FindGameObjectWithTag("Manager").GetComponent<ClassPicker>();
         playerMovement = GetComponent<PlayerMovement>();
 
-        gameManager.ClassPick();
+        //gameManager.ClassPick();
 
-        asteroid = gameManager.Player1Entered;
+        //asteroid = gameManager.Player1Entered;
 
-        gameManager.Player2CanEnter();
+        //gameManager.Player2CanEnter();
 
-        if (asteroid == true)
-        {
-            //playerSprite.sprite = asteroidSprite;
-            Debug.Log("Asteroid loaded");
-        }
-        else
-        {
-            //playerSprite.sprite = spaceShipSprite;
-            Debug.Log("Spaceship loaded");
-        }
+        //if (asteroid == true)
+        //{
+        //    //playerSprite.sprite = asteroidSprite;
+        //    Debug.Log("Asteroid loaded");
+        //}
+        //else
+        //{
+        //    //playerSprite.sprite = spaceShipSprite;
+        //    Debug.Log("Spaceship loaded");
+        //}
 
-        playerMovement.CheckClass();
+        //playerMovement.CheckClass();
 
 
     }
