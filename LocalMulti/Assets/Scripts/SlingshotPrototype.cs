@@ -38,7 +38,7 @@ public class SlingshotPrototype : MonoBehaviour
         Vector3 mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
-        mousePos = ClampVector3(mousePos, new Vector3(-8,-4.5f,0), new Vector3(8,4.5f,0));
+        mousePos = ClampVector3(mousePos, new Vector3(-30,-17,0), new Vector3(30,17,0));
 
         cursor.transform.position = mousePos;
 
