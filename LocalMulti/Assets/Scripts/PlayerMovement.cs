@@ -56,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
 
         dragonBody.Add(this.gameObject);
 
-        if (controls.asteroid == false) //this is just checking if player two i should really rename it
+        if (controls.asteroid == true) //this is just checking if player two i should really rename it
         {
             this.gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 180);
         }

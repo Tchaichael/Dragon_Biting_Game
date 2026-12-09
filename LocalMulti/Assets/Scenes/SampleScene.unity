@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -19, y: -104}
+  m_AnchoredPosition: {x: -2.68, y: -72.2}
   m_SizeDelta: {x: 280, y: 78}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &76703556
@@ -684,6 +684,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4907407974815513328, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
+      propertyPath: asteroid
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907407974815513328, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -766,7 +770,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4907407974815513328, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: asteroid
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7761225793277723390, guid: fd51496badebfe742a237bda7f3b7079, type: 3}
       propertyPath: m_Name
@@ -1396,9 +1400,9 @@ Transform:
   m_GameObject: {fileID: 1060509635}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 0.4, z: 10}
-  m_LocalScale: {x: 3.3, y: 3.3, z: 0}
-  m_ConstrainProportionsScale: 1
+  m_LocalPosition: {x: -0.04, y: 0.22, z: 10}
+  m_LocalScale: {x: 3.5, y: 3.65, z: 0}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1897,9 +1901,9 @@ Transform:
   m_GameObject: {fileID: 1579951657}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4, y: -0.07, z: 10}
-  m_LocalScale: {x: 3.3, y: 3.3, z: 0}
-  m_ConstrainProportionsScale: 1
+  m_LocalPosition: {x: -0.04, y: 0.34, z: 10}
+  m_LocalScale: {x: 3.6, y: 3.65, z: 0}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2053,6 +2057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragonTailBite
   blueBodySprite: {fileID: -5691673550927038468, guid: 888f7452bd014f16be585ca517ccf992, type: 3}
   blueTailSprite: {fileID: 2546012286669473307, guid: a776dafd5dc64d6a80e73531aaa24e48, type: 3}
+  biteSound: {fileID: 0}
 --- !u!114 &1866524494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2125,9 +2130,9 @@ Transform:
   m_GameObject: {fileID: 1900530200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.8, y: 8.6, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 25.5, y: 14.2, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1068536072}
   - {fileID: 1530274370}
@@ -2183,9 +2188,9 @@ Transform:
   m_GameObject: {fileID: 1900540200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.8, y: 8.6, z: 0}
-  m_LocalScale: {x: -1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: -25.5, y: 14.2, z: 0}
+  m_LocalScale: {x: -1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1900540204}
   - {fileID: 1900540207}
