@@ -94,6 +94,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &7078824496359852312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665445954828610498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 531683c5d5754cfd9c59062e55e987d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: -7039346263998119022, guid: 04553c84aec6437492d73c29c169b4c2, type: 3}
+  - {fileID: 4034655425884458041, guid: 91fa630826a647329d2a6e484dbf4340, type: 3}
+  - {fileID: 8202063670370841967, guid: a33bd76ae5294c40970b4a6d915ac5bf, type: 3}
+  - {fileID: -3080689384167312071, guid: 8bc024fafa374226a75d5f07c51b2370, type: 3}
+  animationKey: 27
 --- !u!61 &293342684845950566
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -131,10 +149,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 9.04, y: 6.24}
+    newSize: {x: 8.84, y: 6.09}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -154,8 +172,10 @@ GameObject:
   - component: {fileID: 2900277560055107604}
   - component: {fileID: 4907407974815513328}
   - component: {fileID: -6932028397052656600}
+  - component: {fileID: 1254316757019600958}
+  - component: {fileID: 3822495417834294962}
   m_Layer: 0
-  m_Name: Blue Dragon Head
+  m_Name: BlueDragonHead
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -253,6 +273,11 @@ MonoBehaviour:
   asteroidSpeed: 10
   shipSpawnX: -9
   asteroidSpawnX: 9
+  bodyParts: 5
+  bodyPartPrefab: {fileID: 3332631564843552357, guid: 9151ff62d8264794baf80b36c6eeef6b, type: 3}
+  tailPrefab: {fileID: 0}
+  player2ControlMap: {fileID: 0}
+  distanceBetween: 0.4
 --- !u!114 &4907407974815513328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,21 +341,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1, y: 1.1}
   m_EdgeRadius: 0
---- !u!114 &7078824496359852312
+--- !u!114 &1254316757019600958
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2665445954828610498}
+  m_GameObject: {fileID: 7761225793277723390}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 531683c5d5754cfd9c59062e55e987d2, type: 3}
+  m_Script: {fileID: 11500000, guid: 34e8440f9d34c05428c16969ea8db277, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  frames:
-  - {fileID: -7039346263998119022, guid: 04553c84aec6437492d73c29c169b4c2, type: 3}
-  - {fileID: 4034655425884458041, guid: 91fa630826a647329d2a6e484dbf4340, type: 3}
-  - {fileID: 8202063670370841967, guid: a33bd76ae5294c40970b4a6d915ac5bf, type: 3}
-  - {fileID: -3080689384167312071, guid: 8bc024fafa374226a75d5f07c51b2370, type: 3}
-  animationKey: 27
+  m_EditorClassIdentifier: Assembly-CSharp::FlipScript
+  spriteRenderer: {fileID: 167512800727812658}
+--- !u!114 &3822495417834294962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7761225793277723390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4da9059dd3e0c014495d71aebea5248a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkerManager
