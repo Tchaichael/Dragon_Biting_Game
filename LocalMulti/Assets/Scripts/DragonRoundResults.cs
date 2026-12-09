@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(DragonTailBite), typeof(PlayerInputManager))]
@@ -53,6 +54,15 @@ public sealed class DragonRoundResults : MonoBehaviour
             blueIcons.ShowScore(++blueScore);
         else
             redIcons.ShowScore(++redScore);
+    }
+
+    public void Replay()
+    {
+        if (!ended)
+            return;
+
+        Time.timeScale = timeScaleBeforeEnding;
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void ShowEnding(TMP_FontAsset font)
