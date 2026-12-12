@@ -253,7 +253,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'PLAYER 1
 
-    Hold W'
+    Hold D'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4586bf3818cc24845a314623746bb581, type: 2}
   m_sharedMaterial: {fileID: 15169892846879295, guid: 4586bf3818cc24845a314623746bb581, type: 2}
@@ -693,7 +693,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4.43, y: -0.55}
+  m_AnchoredPosition: {x: 4.4, y: -5}
   m_SizeDelta: {x: 175.15, y: 218.82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &482388170
@@ -716,7 +716,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "When you have the tail, try to keep it away from the other dragon. \n\nWhen you don't have it, try to catch it!\n\nP1: W/S to turn\n\nP2: up/down to turn"
+  m_text: "When you have the tail, try to keep it away from the other dragon. \n\nP1: A/D to turn\n\nP2: LEFT/RIGHT to turn\n\nWhen you don't have it, grab the mouse and launch yourself try to catch it!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4586bf3818cc24845a314623746bb581, type: 2}
   m_sharedMaterial: {fileID: 15169892846879295, guid: 4586bf3818cc24845a314623746bb581, type: 2}
@@ -743,8 +743,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 18
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1005,7 +1005,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'PLAYER 2
 
-    Hold UP'
+    Hold LEFT'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4586bf3818cc24845a314623746bb581, type: 2}
   m_sharedMaterial: {fileID: 15169892846879295, guid: 4586bf3818cc24845a314623746bb581, type: 2}
@@ -1219,7 +1219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerReadyBar
   rectTransform: {fileID: 1219008752}
   waitSeconds: 2
-  myKey: 273
+  myKey: 276
   ready: 0
   readyText: PLAYER 2\nREADY
   audioSource: {fileID: 679911822}
@@ -4165,7 +4165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerReadyBar
   rectTransform: {fileID: 586236118}
   waitSeconds: 2
-  myKey: 119
+  myKey: 100
   ready: 0
   readyText: PLAYER 1\nREADY
   audioSource: {fileID: 1039802680}
