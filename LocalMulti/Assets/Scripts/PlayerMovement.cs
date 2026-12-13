@@ -4,17 +4,14 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
-using static UnityEditor.Progress;
 
 public class PlayerMovement : MonoBehaviour
 {
     private Controls controls;
     private Rigidbody2D rb;
-    private Vector2 tempVelocity;
 
     private Vector2 playerPos;
 
-    private float velocity;
     private float shotTimer; //this too bro
 
     private bool canShoot; //this three
@@ -90,13 +87,9 @@ public class PlayerMovement : MonoBehaviour
 
 
 
-        Vector2 clampedMove = Vector2.ClampMagnitude(controls.Move(), 1f);
-
-        tempVelocity = controls.Move();
-
-        velocity = tempVelocity.x;
-
         if (!isDragon) return;
+
+        float velocity = ReadTurnInput();
 
 
         if (controls.asteroid == true)  //player one
@@ -116,6 +109,20 @@ public class PlayerMovement : MonoBehaviour
 
 
 
+    }
+
+    private float ReadTurnInput()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            bool left = controls.asteroid ? keyboard.leftArrowKey.isPressed : keyboard.aKey.isPressed;
+            bool right = controls.asteroid ? keyboard.rightArrowKey.isPressed : keyboard.dKey.isPressed;
+            if (left || right)
+                return (right ? 1f : 0f) - (left ? 1f : 0f);
+        }
+
+        return controls.Move().x;
     }
 
     IEnumerator CreateBodyParts()
