@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(DragonTailBite), typeof(PlayerInputManager))]
@@ -14,11 +15,21 @@ public sealed class DragonRoundResults : MonoBehaviour
     [SerializeField] private GameObject drawPanel;
     [SerializeField] private bool useCountdownFont = true;
 
+    [SerializeField] private Image progressBar;
+
     private DragonTailBite bite;
     private int redScore;
     private int blueScore;
     private bool ended;
     private float timeScaleBeforeEnding;
+
+    private bool blueScoring = false;
+
+    public TMP_FontAsset countdownFont;
+
+    [SerializeField] private float winTimer = 15;
+
+    private float barFilling;
 
     public static DragonRoundResults Instance { get; private set; }
 
@@ -40,6 +51,27 @@ public sealed class DragonRoundResults : MonoBehaviour
         bite.BiteSucceeded += RecordBite;
     }
 
+    private void FixedUpdate()
+    {
+        if (!blueScoring)
+        {
+            winTimer += 1 * Time.deltaTime;
+        }
+        else
+        {
+            winTimer -= 1 * Time.deltaTime;
+        }
+
+        if(winTimer <= 0 || winTimer >= 30)
+        {
+            ShowEnding(countdownFont);
+        }
+
+        barFilling = winTimer / 30;
+
+        progressBar.fillAmount = barFilling;
+    }
+
     private void OnDestroy()
     {
         if (bite != null)
@@ -50,10 +82,12 @@ public sealed class DragonRoundResults : MonoBehaviour
 
     public void RecordBite(bool isBlue)
     {
-        if (isBlue)
-            blueIcons.ShowScore(++blueScore);
-        else
-            redIcons.ShowScore(++redScore);
+        blueScoring = isBlue; 
+
+        //if (isBlue)
+        //    blueIcons.ShowScore(++blueScore);
+        //else
+        //    redIcons.ShowScore(++redScore);
     }
 
     public void Replay()
@@ -77,9 +111,9 @@ public sealed class DragonRoundResults : MonoBehaviour
         Time.timeScale = 0f;
 
         GameObject resultPanel = drawPanel;
-        if (redScore > blueScore)
+        if (winTimer >= 15)
             resultPanel = redWinPanel;
-        else if (blueScore > redScore)
+        else if (winTimer < 15)
             resultPanel = blueWinPanel;
 
         if (useCountdownFont && font != null)

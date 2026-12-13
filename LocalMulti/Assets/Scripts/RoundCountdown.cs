@@ -17,6 +17,8 @@ public sealed class RoundCountdown : MonoBehaviour
     private void Start()
     {
         ShowTime(Mathf.CeilToInt(duration));
+
+        roundResults.countdownFont = countdownText.font;
     }
 
     private void Update()
