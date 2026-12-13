@@ -25,6 +25,7 @@ public sealed class DragonTailBite : MonoBehaviour
     private readonly List<Segment> chain = new List<Segment>();
     private PlayerInput redPlayer;
     private PlayerInput owner;
+    private bool awaitingTailSeparation;
     private AudioSource biteAudioSource;
 
     private void Awake()
@@ -61,7 +62,10 @@ public sealed class DragonTailBite : MonoBehaviour
         }
 
         if (red == null || blue == null || owner == null || chain.Count == 0)
+        {
+            awaitingTailSeparation = false;
             return;
+        }
 
         if (owner == red)
             TryBite(blue, true);
@@ -118,19 +122,29 @@ public sealed class DragonTailBite : MonoBehaviour
 
     private void TryBite(PlayerInput attacker, bool isBlue)
     {
-        Keyboard keyboard = attacker.GetDevice<Keyboard>();
-        if (keyboard == null || !(isBlue ? keyboard.mKey : keyboard.zKey).wasPressedThisFrame)
+        if (!IsTouchingTail(attacker))
+        {
+            awaitingTailSeparation = false;
+            return;
+        }
+
+        if (awaitingTailSeparation)
             return;
 
+        // Reversing the chain can put the new tail beside the previous owner.
+        awaitingTailSeparation = true;
+        TransferChain(attacker, isBlue);
+    }
 
+    private bool IsTouchingTail(PlayerInput attacker)
+    {
         Collider2D tail = chain[chain.Count - 1].Collider;
         Transform headVisual = attacker.transform.Find("PlayerVisual");
         if (tail == null || headVisual == null || !headVisual.TryGetComponent(out BoxCollider2D head))
-            return;
+            return false;
 
         ColliderDistance2D contact = head.Distance(tail);
-        if (contact.isValid && contact.distance <= Physics2D.defaultContactOffset * 2f)
-            TransferChain(attacker, isBlue);
+        return contact.isValid && contact.distance <= Physics2D.defaultContactOffset * 2f;
     }
 
     private void TransferChain(PlayerInput attacker, bool isBlue)

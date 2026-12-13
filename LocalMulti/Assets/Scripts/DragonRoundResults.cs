@@ -19,6 +19,9 @@ public sealed class DragonRoundResults : MonoBehaviour
     [SerializeField] private Image progressBar;
     [SerializeField] private ParticleSystem blueParticles;
     [SerializeField] private ParticleSystem redParticles;
+    [SerializeField] private AudioSource stealAudioSource;
+    [SerializeField] private AudioClip subsequentStealSound;
+    private bool hasRecordedBite;
 
     private DragonTailBite bite;
     private int redScore;
@@ -90,13 +93,18 @@ public sealed class DragonRoundResults : MonoBehaviour
 
     public void RecordBite(bool isBlue)
     {
-        blueScoring = isBlue; 
-
-        if (isBlue) {
-            blueParticles.Play();
-        } else {
-            redParticles.Play();
+        blueScoring = isBlue;
+        ParticleSystem fireworks = isBlue ? blueParticles : redParticles;
+        fireworks.Play();
+        if (stealAudioSource != null)
+        {
+            if (!hasRecordedBite)
+                stealAudioSource.Play();
+            else if (subsequentStealSound != null)
+                stealAudioSource.PlayOneShot(subsequentStealSound);
         }
+
+        hasRecordedBite = true;
         //if (isBlue)
         //    blueIcons.ShowScore(++blueScore);
         //else

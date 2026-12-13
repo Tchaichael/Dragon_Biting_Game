@@ -20,6 +20,8 @@ public class SlingshotPrototype : MonoBehaviour
     public Rigidbody2D throwable;
     [SerializeField] private LineRenderer pointHint;
     [SerializeField] private GameObject cursor;
+    [SerializeField] private AudioSource launchAudioSource;
+    [SerializeField] private AudioClip launchSound;
 
     private bool mouseIsDown = false;
 
@@ -77,6 +79,8 @@ public class SlingshotPrototype : MonoBehaviour
 
         //adds force in the opposite of the heading vector (so away from mouse)
         throwable.AddForce(heading*distance*launchPower);
+        if (distance > 0f && launchPower != 0 && launchAudioSource != null && launchSound != null)
+            launchAudioSource.PlayOneShot(launchSound);
 
         pointHint.gameObject.SetActive(false);
     }
