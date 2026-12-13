@@ -15,7 +15,10 @@ public sealed class DragonRoundResults : MonoBehaviour
     [SerializeField] private GameObject drawPanel;
     [SerializeField] private bool useCountdownFont = true;
 
+    [SerializeField] private Image progressBarBack;
     [SerializeField] private Image progressBar;
+    [SerializeField] private ParticleSystem blueParticles;
+    [SerializeField] private ParticleSystem redParticles;
 
     private DragonTailBite bite;
     private int redScore;
@@ -70,6 +73,11 @@ public sealed class DragonRoundResults : MonoBehaviour
         barFilling = winTimer / 30;
 
         progressBar.fillAmount = barFilling;
+
+
+        var rotationVar = Quaternion.Euler(0,0,-((15-winTimer)*0.2f));
+        progressBar.transform.rotation = rotationVar;
+        progressBarBack.transform.rotation = rotationVar;
     }
 
     private void OnDestroy()
@@ -84,6 +92,11 @@ public sealed class DragonRoundResults : MonoBehaviour
     {
         blueScoring = isBlue; 
 
+        if (isBlue) {
+            blueParticles.Play();
+        } else {
+            redParticles.Play();
+        }
         //if (isBlue)
         //    blueIcons.ShowScore(++blueScore);
         //else
